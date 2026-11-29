@@ -229,10 +229,13 @@
  },
  {
   "id": "WR18",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR18.mp4",
   "cover": "covers/WR18.jpg",
-  "caption": "On 19 Jan 2038, some computers will think it's 1901. ⏰\n\nUnix time counts seconds since 1 Jan 1970. In a signed 32-bit integer the max is 2,147,483,647, reached at 03:14:07 UTC on 19 Jan 2038; one second later it wraps negative (13 Dec 1901). Modern systems use 64-bit time; old embedded devices may not. Same number as the YouTube counter.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "On 19 Jan 2038, some computers will think it's 1901. ⏰\n\nUnix time counts seconds since 1 Jan 1970. In a signed 32-bit integer the max is 2,147,483,647, reached at 03:14:07 UTC on 19 Jan 2038; one second later it wraps negative (13 Dec 1901). Modern systems use 64-bit time; old embedded devices may not. Same number as the YouTube counter.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "17952094788362899",
+  "permalink": "https://www.instagram.com/reel/DgVRGroOsmT/",
+  "posted_at": "2026-11-29 16:33 UTC"
  },
  {
   "id": "WR19",
