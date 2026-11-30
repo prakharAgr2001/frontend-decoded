@@ -239,10 +239,13 @@
  },
  {
   "id": "WR19",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR19.mp4",
   "cover": "covers/WR19.jpg",
-  "caption": "In April 2019, some GPS devices jumped back ~19 years. 🛰️\n\nGPS broadcasts the week number in 10 bits: it counts 0–1023, then rolls over every 1,024 weeks (~19.6 years). Rollovers happened in 1999 and on 6 April 2019; unprepared receivers showed wrong dates. Newer GPS messages use 13 bits (~157 years).\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "In April 2019, some GPS devices jumped back ~19 years. 🛰️\n\nGPS broadcasts the week number in 10 bits: it counts 0–1023, then rolls over every 1,024 weeks (~19.6 years). Rollovers happened in 1999 and on 6 April 2019; unprepared receivers showed wrong dates. Newer GPS messages use 13 bits (~157 years).\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "18255049855314617",
+  "permalink": "https://www.instagram.com/reel/DgYRZVjuU15/",
+  "posted_at": "2026-11-30 20:33 UTC"
  },
  {
   "id": "WR20",
