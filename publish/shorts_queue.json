@@ -249,10 +249,13 @@
  },
  {
   "id": "WR20",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR20.mp4",
   "cover": "covers/WR20.jpg",
-  "caption": "One typo took down a big part of the internet for hours. ☁️\n\n28 Feb 2017: an engineer debugging Amazon S3 billing ran a command meant to remove a few servers; a mistyped input removed far more. S3 in us-east-1 needed a full restart, which took hours; many sites and even AWS's status page were affected. Fix: the tool now removes capacity slowly and won't go below a safe minimum.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "One typo took down a big part of the internet for hours. ☁️\n\n28 Feb 2017: an engineer debugging Amazon S3 billing ran a command meant to remove a few servers; a mistyped input removed far more. S3 in us-east-1 needed a full restart, which took hours; many sites and even AWS's status page were affected. Fix: the tool now removes capacity slowly and won't go below a safe minimum.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "17917717974516937",
+  "permalink": "https://www.instagram.com/reel/DgbwgGyRPsM/",
+  "posted_at": "2026-12-02 05:03 UTC"
  },
  {
   "id": "WR21",
