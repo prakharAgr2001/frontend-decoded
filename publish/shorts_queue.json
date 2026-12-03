@@ -259,10 +259,13 @@
  },
  {
   "id": "WR21",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR21.mp4",
   "cover": "covers/WR21.jpg",
-  "caption": "One regular expression caused 27 minutes of errors across a huge part of the web. 🌐\n\n2 July 2019: Cloudflare deployed a new WAF rule whose regex could backtrack catastrophically, pushing CPUs to 100% worldwide and returning 502 errors. Disabling the rules globally fixed it. Lesson: test regex performance, roll out gradually, use engines that guarantee linear time.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "One regular expression caused 27 minutes of errors across a huge part of the web. 🌐\n\n2 July 2019: Cloudflare deployed a new WAF rule whose regex could backtrack catastrophically, pushing CPUs to 100% worldwide and returning 502 errors. Disabling the rules globally fixed it. Lesson: test regex performance, roll out gradually, use engines that guarantee linear time.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "18658705465055399",
+  "permalink": "https://www.instagram.com/reel/Dgez6LJSZNE/",
+  "posted_at": "2026-12-03 09:30 UTC"
  },
  {
   "id": "WR22",
