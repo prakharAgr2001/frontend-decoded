@@ -269,10 +269,13 @@
  },
  {
   "id": "WR22",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR22.mp4",
   "cover": "covers/WR22.jpg",
-  "caption": "Scientists renamed human genes because Excel kept turning them into dates. 🧬\n\nGene symbols like SEPT1 and MARCH1 were auto-converted by Excel into dates (1-Sep, 1-Mar). A 2016 study found such errors in about a fifth of papers with Excel gene lists. In 2020 the HGNC renamed them: SEPT1 → SEPTIN1, MARCH1 → MARCHF1.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "Scientists renamed human genes because Excel kept turning them into dates. 🧬\n\nGene symbols like SEPT1 and MARCH1 were auto-converted by Excel into dates (1-Sep, 1-Mar). A 2016 study found such errors in about a fifth of papers with Excel gene lists. In 2020 the HGNC renamed them: SEPT1 → SEPTIN1, MARCH1 → MARCHF1.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "18005039472036688",
+  "permalink": "https://www.instagram.com/reel/DgiIe0QPJsM/",
+  "posted_at": "2026-12-04 16:28 UTC"
  },
  {
   "id": "WR23",
