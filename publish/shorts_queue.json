@@ -289,10 +289,13 @@
  },
  {
   "id": "WR24",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR24.mp4",
   "cover": "covers/WR24.jpg",
-  "caption": "A game got 50x the traffic it planned for. On launch day. 🎮\n\nJuly 2016, Pokémon GO. The plan: 1x traffic, worst case 5x (Google Cloud's own blog). Within 15 minutes of launch in Australia/NZ it passed the target, then hit 50x, ten times the worst case. Lesson: capacity planning is a guess; build so you can add servers fast.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "A game got 50x the traffic it planned for. On launch day. 🎮\n\nJuly 2016, Pokémon GO. The plan: 1x traffic, worst case 5x (Google Cloud's own blog). Within 15 minutes of launch in Australia/NZ it passed the target, then hit 50x, ten times the worst case. Lesson: capacity planning is a guess; build so you can add servers fast.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "18043641620899972",
+  "permalink": "https://www.instagram.com/reel/DgkuiMrR8r3/",
+  "posted_at": "2026-12-05 16:39 UTC"
  },
  {
   "id": "WR25",
