@@ -299,10 +299,13 @@
  },
  {
   "id": "WR25",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR25.mp4",
   "cover": "covers/WR25.jpg",
-  "caption": "GitLab had 5 backup systems. When they needed one, none worked. 💾\n\n31 Jan 2017: during a late-night database fix, an engineer deleted the data directory on the primary server instead of the secondary. ~300 GB gone. Their own postmortem: out of five backup/replication techniques, none were working reliably. A manual snapshot from 6 hours earlier saved them; 6 hours of data were lost. Lesson: test restores, not just backups.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "GitLab had 5 backup systems. When they needed one, none worked. 💾\n\n31 Jan 2017: during a late-night database fix, an engineer deleted the data directory on the primary server instead of the secondary. ~300 GB gone. Their own postmortem: out of five backup/replication techniques, none were working reliably. A manual snapshot from 6 hours earlier saved them; 6 hours of data were lost. Lesson: test restores, not just backups.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "18138172051670042",
+  "permalink": "https://www.instagram.com/reel/DgnTQ2kvzOw/",
+  "posted_at": "2026-12-06 16:38 UTC"
  },
  {
   "id": "WR26",
