@@ -971,10 +971,13 @@
  },
  {
   "id": "S4E19",
-  "posted": false,
+  "posted": true,
   "video": "videos/S4E19.mp4",
   "cover": "covers/S4E19.jpg",
-  "caption": "20 fields, one letter typed, every field re-renders. Controlled vs uncontrolled, explained ⌨️\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "20 fields, one letter typed, every field re-renders. Controlled vs uncontrolled, explained ⌨️\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18082438058765048",
+  "permalink": "https://www.instagram.com/reel/DgvY20YB9Ve/",
+  "posted_at": "2026-12-09 20:01 UTC"
  },
  {
   "id": "S4E20",
