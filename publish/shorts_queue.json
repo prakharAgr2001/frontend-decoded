@@ -339,10 +339,13 @@
  },
  {
   "id": "WR29",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR29.mp4",
   "cover": "covers/WR29.jpg",
-  "caption": "On 31 Dec 2008, Microsoft's 30GB Zunes froze worldwide. 🎵\n\nThe clock driver turned 'days since 1980' into a year with a loop. On day 366 of a leap year, neither branch subtracted anything, so the loop never ended. Microsoft's official advice: wait until 1 January. One missing edge case, every device, same day.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "On 31 Dec 2008, Microsoft's 30GB Zunes froze worldwide. 🎵\n\nThe clock driver turned 'days since 1980' into a year with a loop. On day 366 of a leap year, neither branch subtracted anything, so the loop never ended. Microsoft's official advice: wait until 1 January. One missing edge case, every device, same day.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "17978945460191086",
+  "permalink": "https://www.instagram.com/reel/DgyeD0zt3y_/",
+  "posted_at": "2026-12-11 00:44 UTC"
  },
  {
   "id": "WR30",
