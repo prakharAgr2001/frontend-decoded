@@ -991,10 +991,13 @@
  },
  {
   "id": "S4E21",
-  "posted": false,
+  "posted": true,
   "video": "videos/S4E21.mp4",
   "cover": "covers/S4E21.jpg",
-  "caption": "Six spreads to change one city. Immer lets you mutate without mutating 📝\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Six spreads to change one city. Immer lets you mutate without mutating 📝\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18136990058307210",
+  "permalink": "https://www.instagram.com/reel/Dg02ZjqSqoY/",
+  "posted_at": "2026-12-11 22:56 UTC"
  },
  {
   "id": "S4E22",
