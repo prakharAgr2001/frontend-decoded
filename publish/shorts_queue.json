@@ -349,10 +349,13 @@
  },
  {
   "id": "WR30",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR30.mp4",
   "cover": "covers/WR30.jpg",
-  "caption": "Instagram had 13 employees when Facebook bought it for $1 billion. 📸\n\nApril 2012, ~30 million users. A tiny team, simple proven tools (Django, Postgres, Redis), add servers as you grow. Do the simple thing first.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "Instagram had 13 employees when Facebook bought it for $1 billion. 📸\n\nApril 2012, ~30 million users. A tiny team, simple proven tools (Django, Postgres, Redis), add servers as you grow. Do the simple thing first.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "18102144950537319",
+  "permalink": "https://www.instagram.com/reel/Dg1DuTkKrCg/",
+  "posted_at": "2026-12-12 00:52 UTC"
  },
  {
   "id": "WR31",
