@@ -379,9 +379,12 @@
  },
  {
   "id": "WR33",
-  "posted": false,
+  "posted": true,
   "video": "videos/WR33.mp4",
   "cover": "covers/WR33.jpg",
-  "caption": "One missing length check exposed hundreds of thousands of websites. 🩸\n\nHeartbleed (2014) was a bug in OpenSSL's heartbeat: the client sends a word and says how long it is; the server never checked. Ask for 64 KB with a 4-letter word, get 64 KB of server memory back: passwords, session cookies, even private keys. About half a million secure servers were vulnerable.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained"
+  "caption": "One missing length check exposed hundreds of thousands of websites. 🩸\n\nHeartbleed (2014) was a bug in OpenSSL's heartbeat: the client sends a word and says how long it is; the server never checked. Ask for 64 KB with a 4-letter word, get 64 KB of server memory back: passwords, session cookies, even private keys. About half a million secure servers were vulnerable.\n\nFull system design series on my page.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for tech, explained in 30 seconds.\n\n#techexplained #technews #tech #india #ai #github #startup #business #techreels #explained",
+  "media_id": "18119961236031925",
+  "permalink": "https://www.instagram.com/reel/Dg9IQhTACRV/",
+  "posted_at": "2026-12-15 04:05 UTC"
  }
 ]
