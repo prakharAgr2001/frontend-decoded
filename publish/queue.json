@@ -1021,10 +1021,13 @@
  },
  {
   "id": "S5E01",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E01.mp4",
   "cover": "covers/S5E01.jpg",
-  "caption": "Open any app's Network tab. Almost every row speaks the same language 📡\nSeason 5 of Tech, Explained: data fetching & APIs. First up, REST: one URL per resource, five verbs, and why fetch doesn't throw on a 404.\nInterview trap: PUT vs POST isn't create vs update. It's idempotency.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Open any app's Network tab. Almost every row speaks the same language 📡\nSeason 5 of Tech, Explained: data fetching & APIs. First up, REST: one URL per resource, five verbs, and why fetch doesn't throw on a 404.\nInterview trap: PUT vs POST isn't create vs update. It's idempotency.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18121438594833997",
+  "permalink": "https://www.instagram.com/reel/Dg8wV1Us62u/",
+  "posted_at": "2026-12-15 00:37 UTC"
  },
  {
   "id": "S5E02",
