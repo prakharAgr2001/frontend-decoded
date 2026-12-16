@@ -1031,10 +1031,13 @@
  },
  {
   "id": "S5E02",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E02.mp4",
   "cover": "covers/S5E02.jpg",
-  "caption": "Your profile page makes 3 requests and downloads 40 fields it never shows 🥪\nGraphQL lets the client ask for exactly the shape it needs, in one request to one endpoint.\nTrap: a GraphQL response can be 200 OK and still have failed. Check the errors array.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Your profile page makes 3 requests and downloads 40 fields it never shows 🥪\nGraphQL lets the client ask for exactly the shape it needs, in one request to one endpoint.\nTrap: a GraphQL response can be 200 OK and still have failed. Check the errors array.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18028470449948257",
+  "permalink": "https://www.instagram.com/reel/Dg_eRFPxM2K/",
+  "posted_at": "2026-12-16 01:57 UTC"
  },
  {
   "id": "S5E03",
