@@ -1041,10 +1041,13 @@
  },
  {
   "id": "S5E03",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E03.mp4",
   "cover": "covers/S5E03.jpg",
-  "caption": "A public API, a 40-screen mobile app, and a 2-dev TypeScript repo should NOT pick the same API style 🤔\nFixed menu, order form, or shouting to your sibling: when to use each.\nTrap: GraphQL isn't \"faster\" than REST.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "A public API, a 40-screen mobile app, and a 2-dev TypeScript repo should NOT pick the same API style 🤔\nFixed menu, order form, or shouting to your sibling: when to use each.\nTrap: GraphQL isn't \"faster\" than REST.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18433653145151881",
+  "permalink": "https://www.instagram.com/reel/DhBD1Ymn0La/",
+  "posted_at": "2026-12-16 16:45 UTC"
  },
  {
   "id": "S5E04",
