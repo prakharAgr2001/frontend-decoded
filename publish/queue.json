@@ -1051,10 +1051,13 @@
  },
  {
   "id": "S5E04",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E04.mp4",
   "cover": "covers/S5E04.jpg",
-  "caption": "Your home screen needs 5 services. Should the phone really make 5 calls on a patchy network? ✈️\nA BFF is a small server, owned by the frontend team, that turns 5 calls into 1 screen-shaped response.\nTrap: never put pricing rules in it.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Your home screen needs 5 services. Should the phone really make 5 calls on a patchy network? ✈️\nA BFF is a small server, owned by the frontend team, that turns 5 calls into 1 screen-shaped response.\nTrap: never put pricing rules in it.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18101974487449354",
+  "permalink": "https://www.instagram.com/reel/DhDLCNRqmba/",
+  "posted_at": "2026-12-17 12:26 UTC"
  },
  {
   "id": "S5E05",
