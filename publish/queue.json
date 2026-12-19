@@ -1071,10 +1071,13 @@
  },
  {
   "id": "S5E06",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E06.mp4",
   "cover": "covers/S5E06.jpg",
-  "caption": "You load page 2 of a feed, and the first post is the one you just saw. Nobody wrote a bug 🐛\nOffset pagination breaks the moment someone posts while you scroll. And deep pages get slower and slower.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "You load page 2 of a feed, and the first post is the one you just saw. Nobody wrote a bug 🐛\nOffset pagination breaks the moment someone posts while you scroll. And deep pages get slower and slower.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18071635529794996",
+  "permalink": "https://www.instagram.com/reel/DhIOcvFl8b1/",
+  "posted_at": "2026-12-19 11:32 UTC"
  },
  {
   "id": "S5E07",
