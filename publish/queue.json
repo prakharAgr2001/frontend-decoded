@@ -1081,10 +1081,13 @@
  },
  {
   "id": "S5E07",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E07.mp4",
   "cover": "covers/S5E07.jpg",
-  "caption": "Instead of \"skip 10\", ask for \"10 posts older than this one\" 🔖\nCursor pagination: no duplicates, and page 1000 is as fast as page 1. See it live in any Reddit .json URL.\nTrap: two posts with the same timestamp.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Instead of \"skip 10\", ask for \"10 posts older than this one\" 🔖\nCursor pagination: no duplicates, and page 1000 is as fast as page 1. See it live in any Reddit .json URL.\nTrap: two posts with the same timestamp.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "17961473052335025",
+  "permalink": "https://www.instagram.com/reel/DhK0V8JRZ-U/",
+  "posted_at": "2026-12-20 11:42 UTC"
  },
  {
   "id": "S5E08",
