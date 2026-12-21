@@ -1091,10 +1091,13 @@
  },
  {
   "id": "S5E08",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E08.mp4",
   "cover": "covers/S5E08.jpg",
-  "caption": "Instagram scrolls forever. Amazon still shows page numbers. Both are right 🍣📖\nWhen infinite scroll wins, when pages win, how to build it with one IntersectionObserver, and the back-button trap.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Instagram scrolls forever. Amazon still shows page numbers. Both are right 🍣📖\nWhen infinite scroll wins, when pages win, how to build it with one IntersectionObserver, and the back-button trap.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18143813125649702",
+  "permalink": "https://www.instagram.com/reel/DhNrGNrxZ_F/",
+  "posted_at": "2026-12-21 14:18 UTC"
  },
  {
   "id": "S5E09",
