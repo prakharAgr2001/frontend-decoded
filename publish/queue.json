@@ -1111,10 +1111,13 @@
  },
  {
   "id": "S5E10",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E10.mp4",
   "cover": "covers/S5E10.jpg",
-  "caption": "Every request is fast. The page still takes 3 seconds. Why? 🌊\nRequest waterfalls: when each fetch waits for the one before it. Spot the staircase in DevTools and fix fetch-on-render.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Every request is fast. The page still takes 3 seconds. Why? 🌊\nRequest waterfalls: when each fetch waits for the one before it. Spot the staircase in DevTools and fix fetch-on-render.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18153238234570702",
+  "permalink": "https://www.instagram.com/reel/DhSs0RMv05n/",
+  "posted_at": "2026-12-23 13:09 UTC"
  },
  {
   "id": "S5E11",
