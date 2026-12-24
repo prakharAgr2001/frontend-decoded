@@ -1121,10 +1121,13 @@
  },
  {
   "id": "S5E11",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E11.mp4",
   "cover": "covers/S5E11.jpg",
-  "caption": "3 independent requests. Why are you waiting for one before starting the next? 🍜\nPromise.all makes total time = the slowest request. Plus its sharp edge, and the method most people forget.\nTrap: three awaits on three lines are NOT parallel.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "3 independent requests. Why are you waiting for one before starting the next? 🍜\nPromise.all makes total time = the slowest request. Plus its sharp edge, and the method most people forget.\nTrap: three awaits on three lines are NOT parallel.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18663396673053382",
+  "permalink": "https://www.instagram.com/reel/DhVSk8SygrD/",
+  "posted_at": "2026-12-24 13:18 UTC"
  },
  {
   "id": "S5E12",
