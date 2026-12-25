@@ -1131,10 +1131,13 @@
  },
  {
   "id": "S5E12",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E12.mp4",
   "cover": "covers/S5E12.jpg",
-  "caption": "You click Riya, then Arjun. The header says Arjun, but the posts are Riya's 😬\nResponses arrive in network order, not the order you asked. Here's the 4-line fix in React.\nTrap: debounce does NOT fix this.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "You click Riya, then Arjun. The header says Arjun, but the posts are Riya's 😬\nResponses arrive in network order, not the order you asked. Here's the 4-line fix in React.\nTrap: debounce does NOT fix this.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18117884390130738",
+  "permalink": "https://www.instagram.com/reel/DhX2Lk1vC2X/",
+  "posted_at": "2026-12-25 13:07 UTC"
  },
  {
   "id": "S5E13",
