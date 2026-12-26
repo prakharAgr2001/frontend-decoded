@@ -1141,10 +1141,13 @@
  },
  {
   "id": "S5E13",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E13.mp4",
   "cover": "covers/S5E13.jpg",
-  "caption": "Ignoring a stale response isn't enough. The request is still downloading in the background 🛑\nAbortController cancels it for real. Watch the \"(canceled)\" rows in DevTools.\nTrap: aborting a payment doesn't un-charge the card.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Ignoring a stale response isn't enough. The request is still downloading in the background 🛑\nAbortController cancels it for real. Watch the \"(canceled)\" rows in DevTools.\nTrap: aborting a payment doesn't un-charge the card.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18114042902350196",
+  "permalink": "https://www.instagram.com/reel/DhaWqV5nlu1/",
+  "posted_at": "2026-12-26 12:30 UTC"
  },
  {
   "id": "S5E14",
