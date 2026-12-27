@@ -1151,10 +1151,13 @@
  },
  {
   "id": "S5E14",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E14.mp4",
   "cover": "covers/S5E14.jpg",
-  "caption": "Your server blinks for 1 second. 10,000 phones retry instantly, and now it's an outage 💥\nExponential backoff + jitter: how to try again politely, and what you should never retry.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Your server blinks for 1 second. 10,000 phones retry instantly, and now it's an outage 💥\nExponential backoff + jitter: how to try again politely, and what you should never retry.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18139778065683106",
+  "permalink": "https://www.instagram.com/reel/Dhc89h-oHrV/",
+  "posted_at": "2026-12-27 12:44 UTC"
  },
  {
   "id": "S5E15",
