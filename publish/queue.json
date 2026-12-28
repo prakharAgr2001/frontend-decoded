@@ -1161,10 +1161,13 @@
  },
  {
   "id": "S5E15",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E15.mp4",
   "cover": "covers/S5E15.jpg",
-  "caption": "Your Network tab shows /api/me three times, at the same millisecond 🍕\nRequest deduplication: one request, shared by every component that needs it.\nTrap: why your effect fetches twice in development (it's not a bug).\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Your Network tab shows /api/me three times, at the same millisecond 🍕\nRequest deduplication: one request, shared by every component that needs it.\nTrap: why your effect fetches twice in development (it's not a bug).\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18034572425940398",
+  "permalink": "https://www.instagram.com/reel/Dhf17sentqw/",
+  "posted_at": "2026-12-28 15:39 UTC"
  },
  {
   "id": "S5E16",
