@@ -1,9 +1,16 @@
 name: Post reel to Instagram
 
+# Goes live at 12:00 IST. GitHub starts scheduled jobs 5-10 h late on this repo, so several early starts are
+# booked: the first one that lands between 06:25 and 11:55 IST waits here and publishes at 12:00.
+# Later ones skip (already posted). If every early start is missed, the next late one posts straight away.
 on:
   schedule:
-    - cron: '1 6 * * *'     # 11:31 IST daily (just off the busy :00 mark)
-    - cron: '43 6 * * *'    # 12:13 IST backup if GitHub skipped the first
+    - cron: '11 14 * * *'
+    - cron: '11 17 * * *'
+    - cron: '11 20 * * *'
+    - cron: '11 23 * * *'
+    - cron: '11 2 * * *'
+    - cron: '41 4 * * *'
   workflow_dispatch:
     inputs:
       episode:
@@ -18,32 +25,51 @@ on:
         description: 'Only check the token, post nothing'
         type: boolean
         default: false
+      wait_until_noon:
+        description: 'Wait and publish at 12:00 IST like the daily run (start after 06:25 IST)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-concurrency: post-reel
+# daily runs share one lane (never two at noon); a manual "post now" is not blocked by a waiting run
+concurrency: ${{ (github.event_name == 'schedule' || inputs.wait_until_noon) && 'post-reel-daily' || 'post-reel' }}
 
 jobs:
   post:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Wait for 11:55 IST
+        id: gate
+        if: github.event_name == 'schedule' || inputs.wait_until_noon
+        run: |
+          now=$(( 10#$(TZ=Asia/Kolkata date +%H) * 60 + 10#$(TZ=Asia/Kolkata date +%M) ))
+          if [ $now -lt 385 ]; then echo "Before 06:25 IST: too early to wait, a later run handles today"; echo "skip=1" >> $GITHUB_OUTPUT
+          elif [ $now -lt 715 ]; then echo "Waiting $((715 - now)) min"; sleep $(( (715 - now) * 60 )); fi
+      - uses: actions/checkout@v4          # after the wait, so holds and new reels pushed meanwhile count
+        if: steps.gate.outputs.skip != '1'
+        with:
+          ref: main
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
         with:
           python-version: '3.12'
       - run: pip install requests markdown
+        if: steps.gate.outputs.skip != '1'
       - name: Post
+        if: steps.gate.outputs.skip != '1'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          SKIP_IF_POSTED_WITHIN_H: ${{ github.event_name == 'schedule' && '8' || '' }}
+          SKIP_IF_POSTED_WITHIN_H: ${{ (github.event_name == 'schedule' || inputs.wait_until_noon) && '12' || '' }}
+          NOT_BEFORE_IST: ${{ (github.event_name == 'schedule' || inputs.wait_until_noon) && '12:00' || '' }}
           EPISODE: ${{ github.event.inputs.episode }}
           COUNT: ${{ github.event.inputs.count }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
-        run: python3 publish/post_reel.py
+        run: MEDIA_SHA=$(git rev-parse HEAD) python3 publish/post_reel.py
       - name: Save queue status
-        if: always()
+        if: always() && steps.gate.outputs.skip != '1'
         run: |
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"

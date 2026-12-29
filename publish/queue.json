@@ -1,5 +1,40 @@
 [
  {
+  "id": "IQ01",
+  "posted": false,
+  "video": "videos/IQ01.mp4",
+  "cover": "covers/IQ01.jpg",
+  "caption": "Ek banda har second 1,000 coupon code try kar raha hai. Server kaise bachaoge? 🚨\nRate Limiting: fixed window, sliding window aur token bucket, plus 10 server hone pe count kahan rakhein.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ02",
+  "posted": false,
+  "video": "videos/IQ02.mp4",
+  "cover": "covers/IQ02.jpg",
+  "caption": "100 crore users mein se 1 profile turant kaise mil jaati hai? 🔍\nDatabase Indexing: B-tree, full table scan, aur composite index ka woh trap jo interviewer zaroor puchta hai.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ03",
+  "posted": false,
+  "video": "videos/IQ03.mp4",
+  "cover": "covers/IQ03.jpg",
+  "caption": "Netflix ki film America se nahi aati. Toh kahan se aati hai? 🎬\nCDN: origin vs edge, cache hit vs miss, TTL, purge, aur kya cheez CDN pe kabhi nahi rakhni.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ04",
+  "posted": false,
+  "video": "videos/IQ04.mp4",
+  "cover": "covers/IQ04.jpg",
+  "caption": "Ek database bhar gaya. Bada database loge? Interview khatam. 💥\nSharding: range vs hash, consistent hashing, hot shard, aur sharding sabse aakhir mein kyun.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ05",
+  "posted": false,
+  "video": "videos/IQ05.mp4",
+  "cover": "covers/IQ05.jpg",
+  "caption": "New Year ki raat 12 baje bhi app girta kyun nahi? 🎆\nLoad Balancer: round robin, least connections, IP hash, health check, aur load balancer khud gir gaya toh?\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
   "id": "S1E01",
   "posted": true,
   "video": "videos/S1E01.mp4",

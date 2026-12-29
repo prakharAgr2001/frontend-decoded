@@ -24,7 +24,7 @@ if __name__ == '__main__':
     eps = sorted((os.path.basename(p)[:-4] for p in glob.glob('videos/S*E*.mp4')), key=key)
     caps = {}
     for s in sorted({key(e)[0] for e in eps}): caps.update(captions(s))
-    out = []
+    out = [e for i, e in old.items() if not re.fullmatch(r'S\d+E\d+', i)]  # other series (IQ01 = Hindi interview reels) stay in front
     for ep in eps:
         cap = caps.get(ep) or generic(ep)
         cap = cap.replace('Frontend Decoded', 'Tech, Explained')

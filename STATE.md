@@ -13,7 +13,7 @@
 - Page: @tech.explained.dev. Secrets `IG_TOKEN` (system-user token, no expiry) + `IG_USER_ID` set in GitHub.
 - `publish/make_covers.py` → `covers/S1Exx.jpg`; `publish/prep_videos.py` → `videos/S1Exx.mp4` (crf 27; cover sent as cover_url from public repo).
 - `publish/build_queue.py` → `publish/queue.json` (captions from notes/season1_captions.md, rebranded).
-- `.github/workflows/post-reel.yml`: daily 19:00 IST posts next unposted reel; manual run supports episode/count/dry_run.
+- `.github/workflows/post-reel.yml`: publishes the next unposted reel at 12:00 IST daily (starts early and waits, because GitHub cron runs hours late); IQ01+ = Hindi interview-question reels, front of publish/queue.json, notes in cheatsheets/IQnn.md; manual run supports episode/count/dry_run.
 - `.github/workflows/notes-bot.yml` (every 10 min): "NOTES" comment → DM with that reel's cheat sheet as plain text (from `cheatsheets/SxEyy.md`, no link) via InstantDM API (secret `INSTANTDM_KEY`, 1 credit/DM).
 - **Shorts (trend reels, 20–35 s):** `engine/shorts.py` (`python3 -m engine.shorts {text|check|render} SHnn`), scripts in `shorts/shNN.py`
   (EP needs `caption`), voice Charon with punchy instructions. `python3 -m publish.release_shorts` → `publish/shorts_queue.json`;
