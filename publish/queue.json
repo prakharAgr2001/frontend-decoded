@@ -1171,10 +1171,13 @@
  },
  {
   "id": "S5E16",
-  "posted": false,
+  "posted": true,
   "video": "videos/S5E16.mp4",
   "cover": "covers/S5E16.jpg",
-  "caption": "One user opens 10 tabs. Every request comes back 429 Too Many Requests 🚦\nRate limits, the token bucket, GitHub's live rate-limit headers, and why you should always read Retry-After.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "One user opens 10 tabs. Every request comes back 429 Too Many Requests 🚦\nRate limits, the token bucket, GitHub's live rate-limit headers, and why you should always read Retry-After.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "media_id": "18002735676058739",
+  "permalink": "https://www.instagram.com/reel/DhiTn6HqFGN/",
+  "posted_at": "2026-12-29 14:37 UTC"
  },
  {
   "id": "S5E17",
