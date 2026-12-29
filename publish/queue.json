@@ -1184,34 +1184,39 @@
   "posted": false,
   "video": "videos/S5E17.mp4",
   "cover": "covers/S5E17.jpg",
-  "caption": "Two apps load in exactly 1.5 seconds. Users swear one is faster 🦴\nWhy skeletons beat spinners, how they cause layout shift, and when NOT to use them.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Two apps load in exactly 1.5 seconds. Users swear one is faster 🦴\nWhy skeletons beat spinners, how they cause layout shift, and when NOT to use them.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "hold": true
  },
  {
   "id": "S5E18",
   "posted": false,
   "video": "videos/S5E18.mp4",
   "cover": "covers/S5E18.jpg",
-  "caption": "One widget's API goes down, and your whole dashboard turns into a white screen ⚡\nError boundaries, Promise.allSettled, and deciding what's critical.\nTrap: why your error boundary doesn't catch a failed fetch.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "One widget's API goes down, and your whole dashboard turns into a white screen ⚡\nError boundaries, Promise.allSettled, and deciding what's critical.\nTrap: why your error boundary doesn't catch a failed fetch.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "hold": true
  },
  {
   "id": "S5E19",
   "posted": false,
   "video": "videos/S5E19.mp4",
   "cover": "covers/S5E19.jpg",
-  "caption": "One giant spinner, or 5 pieces popping in like popcorn? Neither 🍿\nWhere to put Suspense boundaries so the page loads in sensible groups.\nTrap: why your Suspense fallback never shows.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "One giant spinner, or 5 pieces popping in like popcorn? Neither 🍿\nWhere to put Suspense boundaries so the page loads in sensible groups.\nTrap: why your Suspense fallback never shows.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "hold": true
  },
  {
   "id": "S5E20",
   "posted": false,
   "video": "videos/S5E20.mp4",
   "cover": "covers/S5E20.jpg",
-  "caption": "4 async questions that separate juniors from seniors in frontend interviews 🎯\nall vs allSettled, search races, retrying a checkout POST, and the one-big-spinner page.\nTell me your score below 👇\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "4 async questions that separate juniors from seniors in frontend interviews 🎯\nall vs allSettled, search races, retrying a checkout POST, and the one-big-spinner page.\nTell me your score below 👇\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "hold": true
  },
  {
   "id": "S5E21",
   "posted": false,
   "video": "videos/S5E21.mp4",
   "cover": "covers/S5E21.jpg",
-  "caption": "Season 5 finale: one food search page, and every data-fetching fix from this season 🔍\nREST + BFF, cursors, aborts, parallel loads, retries, dedup, skeletons and Suspense, all in one reel.\n💬 Comment NOTES for the full season cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels"
+  "caption": "Season 5 finale: one food search page, and every data-fetching fix from this season 🔍\nREST + BFF, cursors, aborts, parallel loads, retries, dedup, skeletons and Suspense, all in one reel.\n💬 Comment NOTES for the full season cheat sheet.\n\nFollow @tech.explained.dev for the full series.\n\n#techexplained #frontend #webdevelopment #javascript #softwareengineer #systemdesign #codinginterview #webdev #programming #techreels",
+  "hold": true
  }
 ]
