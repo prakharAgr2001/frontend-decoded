@@ -35,6 +35,118 @@
   "caption": "New Year ki raat 12 baje bhi app girta kyun nahi? 🎆\nLoad Balancer: round robin, least connections, IP hash, health check, aur load balancer khud gir gaya toh?\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
  },
  {
+  "id": "IQ06",
+  "posted": false,
+  "video": "videos/IQ06.mp4",
+  "cover": "covers/IQ06.jpg",
+  "caption": "Tumne Delhi se 8,000 nikale. Mumbai ka ATM abhi bhi 10,000 dikha raha hai. Bank ki galti, ya jaan boojh ke? 🏦\nCAP Theorem: connection toote toh sahi jawab ya turant jawab, aur kahan kya chunna hai.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ07",
+  "posted": false,
+  "video": "videos/IQ07.mp4",
+  "cover": "covers/IQ07.jpg",
+  "caption": "Tumne refresh kiya hi nahi, phir message khud chal ke kaise aaya? 💬\nWebSockets: polling kyun fail, khuli line kaise banti hai, 2 server ke beech Redis, aur net jaye toh kya.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ08",
+  "posted": false,
+  "video": "videos/IQ08.mp4",
+  "cover": "covers/IQ08.jpg",
+  "caption": "Joote ki baat ki, aur saamne joote ka ad! Phone sun raha hai kya? 👂\nAd targeting: signals, click ka chance, auction, aur mic ka sach.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ09",
+  "posted": false,
+  "video": "videos/IQ09.mp4",
+  "cover": "covers/IQ09.jpg",
+  "caption": "Subah 4,000, shaam ko 6,500. Website ne tumhe pehchan liya kya? ✈️\nDynamic pricing: fare bucket, demand, cache, aur asli bachat kahan hai.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ10",
+  "posted": false,
+  "video": "videos/IQ10.mp4",
+  "cover": "covers/IQ10.jpg",
+  "caption": "Croreon username mein se turant kaise pata chala ki naam free hai? 🤯\nBloom Filter: 10 bulb se samjho, false positive kya hai, aur naam delete kyun nahi kar sakte.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ11",
+  "posted": false,
+  "video": "videos/IQ11.mp4",
+  "cover": "covers/IQ11.jpg",
+  "caption": "Payment sirf slow hua tha, gira nahi tha. Phir bhi poori website band! 🔌\nCircuit Breaker: cascading failure, closed / open / half-open, aur fallback.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+ },
+ {
+  "id": "IQ12",
+  "posted": false,
+  "video": "videos/IQ12.mp4",
+  "cover": "covers/IQ12.jpg",
+  "caption": "Barish shuru, aur cab 200 se seedha 400! Loot hai ya hisaab? 🌧️\nSurge pricing: maang vs gaadi, hexagon, aur daam pe limit.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ13",
+  "posted": false,
+  "video": "videos/IQ13.mp4",
+  "cover": "covers/IQ13.jpg",
+  "caption": "Ek reel 200 view, doosri 2 lakh. Mehnat same, phir farak kahan? 📈\nReels algorithm: chhota group, watch time, send, aur pehle 3 second.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ14",
+  "posted": false,
+  "video": "videos/IQ14.mp4",
+  "cover": "covers/IQ14.jpg",
+  "caption": "140 crore log, aur machine ne ek ungli se pehchan liya. Kaise? 👆\nBiometric matching: 1:1 vs 1:N, template, score ki limit, aur tumhara data.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ15",
+  "posted": false,
+  "video": "videos/IQ15.mp4",
+  "cover": "covers/IQ15.jpg",
+  "caption": "\"This message was deleted.\" Sach mein gaya, ya kahin bacha hai? 🗑️\nDelete for everyone: message ID, revoke request, aur tombstone.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ16",
+  "posted": false,
+  "video": "videos/IQ16.mp4",
+  "cover": "covers/IQ16.jpg",
+  "caption": "QR thoda phat gaya, phir bhi scan ho gaya. Kaise? 🤔\nQR code: 1 aur 0 ki likhai, 3 bade dabbe, error correction, aur nakli QR se bachna.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ17",
+  "posted": false,
+  "video": "videos/IQ17.mp4",
+  "cover": "covers/IQ17.jpg",
+  "caption": "Incognito khola, aur laga ab gayab ho gaye? 🕶️\nIncognito: kya chhupta hai, kaun phir bhi dekhta hai, aur kab kaam aata hai.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ18",
+  "posted": false,
+  "video": "videos/IQ18.mp4",
+  "cover": "covers/IQ18.jpg",
+  "caption": "Andhere mein phone khul gaya, par photo se nahi khula. Kyun? 🌚\nFace Unlock: infrared bindu, depth map, judwa bhai, aur kaunse phone photo se khul jate hain.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ19",
+  "posted": false,
+  "video": "videos/IQ19.mp4",
+  "cover": "covers/IQ19.jpg",
+  "caption": "Ek phone chalu reh gaya. Toh flight gir jayegi kya? ✈️\nFlight mode: asal khatra kya hai, WiFi phir kaise chalta hai, aur niyam itna sakht kyun.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ20",
+  "posted": false,
+  "video": "videos/IQ20.mp4",
+  "cover": "covers/IQ20.jpg",
+  "caption": "Net band, phir bhi neela dot bilkul sahi jagah. Kaise? 📍\nGPS: phone sirf sunta hai, 4 satellite kyun chahiye, aur location kaun jaanta hai.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
+  "id": "IQ21",
+  "posted": false,
+  "video": "videos/IQ21.mp4",
+  "cover": "covers/IQ21.jpg",
+  "caption": "Loan reject: \"CIBIL score kam hai.\" Bank ko tumhari khabar mili kahan se? 🏦\nCIBIL score: kaun banata hai, kyun girta hai, aur kaise sudhaare.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#techfacts #howitworks #systemdesign #codinginterview #softwareengineer #techreels #hindi #interviewprep #technology #techexplained"
+ },
+ {
   "id": "S1E01",
   "posted": true,
   "video": "videos/S1E01.mp4",
