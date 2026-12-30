@@ -3,9 +3,10 @@
 <meta property="og:title" content="One-chef kitchen · S1 E14 · Tech, Explained cheat sheet"><meta property="og:description" content="JS runs on one main thread that also does style, layout, paint. A 3 s loop freezes everything. Waiting (timers, fetch, events) happens in browser Web "><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 1 · Episode 14 · How the browser really works</span>
 <h1><span class="hl">One-chef kitchen</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df4EtHkCMKI/" target="_blank" rel="noopener">Watch the reel</a><span>4 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-actually-works">How it actually works</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#real-world-connection">Real-world connection</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -33,37 +34,37 @@
 <li><strong>Rendering:</strong> the browser tries to draw ~60 times a second (every ~16.7 ms), but only <em>between</em> tasks. If your task runs 3 seconds, no frames are drawn for 3 seconds. That's the "frozen" page.</li>
 </ul>
 <h3 id="blocking-vs-not-blocking">Blocking vs not blocking</h3>
-<pre class="hl-code"><code class="language-js">// Freezes the page for 3 seconds: the chef never gets a break.
-const end = Date.now() + 3000;
-while (Date.now() &lt; end) {}
+<div class="hl-code"><pre><span></span><code><span class="c1">// Freezes the page for 3 seconds: the chef never gets a break.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">3000</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">end</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 
-// Doesn't freeze anything: the waiting happens in the browser, not on the chef.
-fetch('/api/orders').then(r =&gt; r.json()).then(render);
-setTimeout(() =&gt; console.log('3 seconds later'), 3000);
-</code></pre>
+<span class="c1">// Doesn't freeze anything: the waiting happens in the browser, not on the chef.</span>
+<span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/orders'</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">()).</span><span class="nx">then</span><span class="p">(</span><span class="nx">render</span><span class="p">);</span>
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'3 seconds later'</span><span class="p">),</span><span class="w"> </span><span class="mf">3000</span><span class="p">);</span>
+</code></pre></div>
 
 <h3 id="how-to-do-heavy-work-without-freezing">How to do heavy work without freezing</h3>
 <p><strong>1. Break it into chunks</strong> and give the chef a break between them:</p>
-<pre class="hl-code"><code class="language-js">async function processAll(items) {
-  for (let i = 0; i &lt; items.length; i++) {
-    heavyWork(items[i]);
-    if (i % 200 === 0) {
-      // Let clicks, scroll and paint happen, then continue.
-      await new Promise(r =&gt; setTimeout(r, 0));
-    }
-  }
-}
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">processAll</span><span class="p">(</span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">heavyWork</span><span class="p">(</span><span class="nx">items</span><span class="p">[</span><span class="nx">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mf">200</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// Let clicks, scroll and paint happen, then continue.</span>
+<span class="w">      </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <p><strong>2. Hire a second chef</strong> with a Web Worker, which runs on a separate thread (it can't touch the DOM, but it can crunch numbers):</p>
-<pre class="hl-code"><code class="language-js">// main.js
-const worker = new Worker('worker.js');
-worker.postMessage(bigArray);
-worker.onmessage = e =&gt; showResult(e.data);
+<div class="hl-code"><pre><span></span><code><span class="c1">// main.js</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">worker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Worker</span><span class="p">(</span><span class="s1">'worker.js'</span><span class="p">);</span>
+<span class="nx">worker</span><span class="p">.</span><span class="nx">postMessage</span><span class="p">(</span><span class="nx">bigArray</span><span class="p">);</span>
+<span class="nx">worker</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">showResult</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
 
-// worker.js
-onmessage = e =&gt; postMessage(expensiveCalculation(e.data));
-</code></pre>
+<span class="c1">// worker.js</span>
+<span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">postMessage</span><span class="p">(</span><span class="nx">expensiveCalculation</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+</code></pre></div>
 
 <h2 id="see-it-yourself">See it yourself</h2>
 <ul>
@@ -85,11 +86,11 @@ onmessage = e =&gt; postMessage(expensiveCalculation(e.data));
 </details>
 <details>
 <summary>What's the output order?</summary>
-<pre class="hl-code"><code class="language-js">console.log('A');
-setTimeout(() =&gt; console.log('B'), 0);
-Promise.resolve().then(() =&gt; console.log('C'));
-console.log('D');
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'A'</span><span class="p">);</span>
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'B'</span><span class="p">),</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="nb">Promise</span><span class="p">.</span><span class="nx">resolve</span><span class="p">().</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'C'</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'D'</span><span class="p">);</span>
+</code></pre></div>
 
 <p><strong>A, D, C, B.</strong> Synchronous code first (A, D). Then all microtasks (the promise: C). Then the next task (the timer: B).</p>
 </details>
@@ -110,7 +111,7 @@ console.log('D');
 <div class="nav"><a href="../s1e12/"><small>← PREVIOUS</small>Smooth animation</a>
 <a class="r" href="../s1e15/"><small>NEXT →</small>Call stack &amp; task queue</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

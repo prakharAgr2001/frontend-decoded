@@ -3,9 +3,10 @@
 <meta property="og:title" content="Resource hints · S3 E11 · Tech, Explained cheat sheet"><meta property="og:description" content="preconnect (DNS+TCP+TLS early) · dns-prefetch (DNS only) · preload (this page, late-discovered, high priority, needs as ) · prefetch (next page, lowes"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 3 · Episode 11 · Web performance</span>
 <h1><span class="hl">Resource hints</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df6zyAmDjoU/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,11 +24,11 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><div class="dg-compare"><div class="dg-col bad"><div class="dg-h">Hint</div><div class="dg-c">preconnect</div><div class="dg-c">dns-prefetch</div><div class="dg-c">preload</div><div class="dg-c">prefetch</div></div><div class="dg-col good"><div class="dg-h">Use it for</div><div class="dg-c">1–3 critical third-party origins (fonts, image CDN)</div><div class="dg-c">Less important origins (cheap fallback)</div><div class="dg-c">Late-discovered critical files on THIS page (hero image, font)</div><div class="dg-c">Files for the NEXT page (low priority)</div></div></div></figure>
 
-<pre class="hl-code"><code class="language-html">&lt;link rel=&quot;preconnect&quot; href=&quot;https://images.example-cdn.com&quot;&gt;
-&lt;link rel=&quot;preload&quot; href=&quot;/fonts/inter.woff2&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;
-&lt;link rel=&quot;preload&quot; href=&quot;/hero.avif&quot; as=&quot;image&quot; fetchpriority=&quot;high&quot;&gt;
-&lt;link rel=&quot;prefetch&quot; href=&quot;/checkout.js&quot;&gt;
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preconnect"</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://images.example-cdn.com"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preload"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/fonts/inter.woff2"</span> <span class="na">as</span><span class="o">=</span><span class="s">"font"</span> <span class="na">type</span><span class="o">=</span><span class="s">"font/woff2"</span> <span class="na">crossorigin</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preload"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/hero.avif"</span> <span class="na">as</span><span class="o">=</span><span class="s">"image"</span> <span class="na">fetchpriority</span><span class="o">=</span><span class="s">"high"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"prefetch"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/checkout.js"</span><span class="p">&gt;</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -58,7 +59,7 @@
 <div class="nav"><a href="../s3e10/"><small>← PREVIOUS</small>async vs defer</a>
 <a class="r" href="../s3e12/"><small>NEXT →</small>Code splitting</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

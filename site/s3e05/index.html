@@ -3,9 +3,10 @@
 <meta property="og:title" content="INP · S3 E5 · Tech, Explained cheat sheet"><meta property="og:description" content="Input → next paint. Parts: input delay (main thread busy) + processing (handlers) + presentation delay (style/layout/paint). Roughly your worst intera"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 3 · Episode 5 · Web performance</span>
 <h1><span class="hl">INP</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df6y2JHgagL/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,12 +24,12 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><ol class="dg-steps"><li><b>Input delay</b><span>main thread is busy with something else (long tasks)</span></li><li><b>Processing</b><span>your event handlers run</span></li><li><b>Presentation delay</b><span>style → layout → paint for the next frame</span></li></ol></figure>
 
-<pre class="hl-code"><code class="language-js">button.addEventListener('click', async () =&gt; {
-  button.classList.add('loading');                 // 1. instant feedback
-  await (globalThis.scheduler?.yield?.() ?? new Promise(r =&gt; setTimeout(r)));   // 2. let it paint
-  runExpensiveFilter();                            // 3. heavy work after
-});
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">button</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'loading'</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 1. instant feedback</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="nb">globalThis</span><span class="p">.</span><span class="nx">scheduler</span><span class="o">?</span><span class="p">.</span><span class="k">yield</span><span class="o">?</span><span class="p">.()</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">r</span><span class="p">)));</span><span class="w">   </span><span class="c1">// 2. let it paint</span>
+<span class="w">  </span><span class="nx">runExpensiveFilter</span><span class="p">();</span><span class="w">                            </span><span class="c1">// 3. heavy work after</span>
+<span class="p">});</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -60,7 +61,7 @@
 <div class="nav"><a href="../s3e04/"><small>← PREVIOUS</small>CLS</a>
 <a class="r" href="../s3e06/"><small>NEXT →</small>TTFB · FCP · TBT</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

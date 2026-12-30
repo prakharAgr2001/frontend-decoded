@@ -3,9 +3,10 @@
 <meta property="og:title" content="Client-side rendering (CSR) · S2 E2 · Tech, Explained cheat sheet"><meta property="og:description" content="Server sends &lt;div id=&quot;root&quot;&gt;&lt;/div&gt; + a bundle; JS builds the DOM in the browser. View Source = what the server sent (empty). Elements = live DOM after"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 2 · Episode 2 · Rendering strategies</span>
 <h1><span class="hl">Client-side rendering (CSR)</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df5eVTBmo-c/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,12 +24,12 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><ol class="dg-steps"><li><b>Request the page</b><span>server returns index.html with &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</span></li><li><b>Download the bundle</b><span>main.js, often hundreds of KB</span></li><li><b>Run React</b><span>components render in the browser</span></li><li><b>Fetch data</b><span>API calls, then render again with real content</span></li><li><b>Navigate</b><span>later pages need only data, no new HTML</span></li></ol></figure>
 
-<pre class="hl-code"><code class="language-html">&lt;!-- What the server actually sends in a CSR app --&gt;
-&lt;body&gt;
-  &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
-  &lt;script src=&quot;/assets/main.4f2a.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="cm">&lt;!-- What the server actually sends in a CSR app --&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"root"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"/assets/main.4f2a.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -65,7 +66,7 @@
 <div class="nav"><a href="../s2e01/"><small>← PREVIOUS</small>White screen first</a>
 <a class="r" href="../s2e03/"><small>NEXT →</small>Client-side routing</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

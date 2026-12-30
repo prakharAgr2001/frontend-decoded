@@ -3,9 +3,10 @@
 <meta property="og:title" content="Lab vs field · S3 E7 · Tech, Explained cheat sheet"><meta property="og:description" content="Lab (Lighthouse): one run, simulated mid-range phone, throttled, clean browser → repeatable, for debugging. Field (CrUX / RUM): real users, 28 days, p"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 3 · Episode 7 · Web performance</span>
 <h1><span class="hl">Lab vs field</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df6zIKKE4Ws/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,11 +24,11 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><div class="dg-compare"><div class="dg-col bad"><div class="dg-h">Lab (Lighthouse)</div><div class="dg-c">One simulated device and network</div><div class="dg-c">Only the first page load</div><div class="dg-c">No INP (TBT as a proxy)</div><div class="dg-c">Instant results</div><div class="dg-c">Debug and verify</div></div><div class="dg-col good"><div class="dg-h">Field (CrUX / RUM)</div><div class="dg-c">Thousands of real devices and networks</div><div class="dg-c">Whole visit, including interactions</div><div class="dg-c">Real INP</div><div class="dg-c">28-day rolling window</div><div class="dg-c">Judge and prioritise</div></div></div></figure>
 
-<pre class="hl-code"><code class="language-js">// Your own real-user monitoring
-import { onLCP, onINP, onCLS } from 'web-vitals';
-const send = m =&gt; navigator.sendBeacon('/analytics', JSON.stringify(m));
-onLCP(send); onINP(send); onCLS(send);
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="c1">// Your own real-user monitoring</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onLCP</span><span class="p">,</span><span class="w"> </span><span class="nx">onINP</span><span class="p">,</span><span class="w"> </span><span class="nx">onCLS</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'web-vitals'</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">send</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">m</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">sendBeacon</span><span class="p">(</span><span class="s1">'/analytics'</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">m</span><span class="p">));</span>
+<span class="nx">onLCP</span><span class="p">(</span><span class="nx">send</span><span class="p">);</span><span class="w"> </span><span class="nx">onINP</span><span class="p">(</span><span class="nx">send</span><span class="p">);</span><span class="w"> </span><span class="nx">onCLS</span><span class="p">(</span><span class="nx">send</span><span class="p">);</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -59,7 +60,7 @@ onLCP(send); onINP(send); onCLS(send);
 <div class="nav"><a href="../s3e06/"><small>← PREVIOUS</small>TTFB · FCP · TBT</a>
 <a class="r" href="../s3e08/"><small>NEXT →</small>IQ: measuring performance</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

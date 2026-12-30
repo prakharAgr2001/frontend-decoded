@@ -55,7 +55,7 @@ jobs:
         if: steps.gate.outputs.skip != '1'
         with:
           python-version: '3.12'
-      - run: pip install requests markdown
+      - run: pip install requests markdown pygments   # pygments: code colours on the notes site
         if: steps.gate.outputs.skip != '1'
       - name: Post
         if: steps.gate.outputs.skip != '1'

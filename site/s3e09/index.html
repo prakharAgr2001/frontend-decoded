@@ -3,9 +3,10 @@
 <meta property="og:title" content="Critical rendering path · S3 E9 · Tech, Explained cheat sheet"><meta property="og:description" content="HTML → DOM, CSS → CSSOM → render tree → first pixels. CSS is render-blocking ; plain &lt;script&gt; is parser-blocking . Shrink it: inline critical CSS, loa"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 3 · Episode 9 · Web performance</span>
 <h1><span class="hl">Critical rendering path</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df6zcfijW9P/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,13 +24,13 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><ol class="dg-steps"><li><b>HTML arrives</b><span>parsing builds the DOM</span></li><li><b>CSS found</b><span>download + build CSSOM (blocks first paint)</span></li><li><b>Plain script found</b><span>parsing stops until it downloads and runs</span></li><li><b>Render tree</b><span>DOM + CSSOM combined</span></li><li><b>First paint</b><span>only now</span></li></ol></figure>
 
-<pre class="hl-code"><code class="language-html">&lt;head&gt;
-  &lt;style&gt;/* critical above-the-fold CSS, inlined */&lt;/style&gt;
-  &lt;link rel=&quot;stylesheet&quot; href=&quot;/print.css&quot; media=&quot;print&quot;&gt;         &lt;!-- doesn't block screen rendering --&gt;
-  &lt;link rel=&quot;preload&quot; href=&quot;/rest.css&quot; as=&quot;style&quot; onload=&quot;this.rel='stylesheet'&quot;&gt;
-  &lt;script src=&quot;/app.js&quot; defer&gt;&lt;/script&gt;
-&lt;/head&gt;
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="c">/* critical above-the-fold CSS, inlined */</span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/print.css"</span> <span class="na">media</span><span class="o">=</span><span class="s">"print"</span><span class="p">&gt;</span>         <span class="cm">&lt;!-- doesn't block screen rendering --&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preload"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/rest.css"</span> <span class="na">as</span><span class="o">=</span><span class="s">"style"</span> <span class="na">onload</span><span class="o">=</span><span class="s">"this.rel='stylesheet'"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"/app.js"</span> <span class="na">defer</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -61,7 +62,7 @@
 <div class="nav"><a href="../s3e08/"><small>← PREVIOUS</small>IQ: measuring performance</a>
 <a class="r" href="../s3e10/"><small>NEXT →</small>async vs defer</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

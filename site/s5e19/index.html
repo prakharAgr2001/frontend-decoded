@@ -3,9 +3,10 @@
 <meta property="og:title" content="Suspense boundaries · S5 E19 · Tech, Explained cheat sheet"><meta property="og:description" content="A suspending component shows the nearest &lt;Suspense fallback&gt; until everything inside is ready. Streaming (S2E13) sends the shell then each boundary; s"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 5 · Episode 19 · Data fetching &amp; APIs</span>
 <h1><span class="hl">Suspense boundaries</span></h1>
+
 <div class="meta"><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -21,18 +22,18 @@
 <h2 id="the-analogy">The analogy</h2>
 <p>Serving a wedding meal. One big curtain until every dish is ready means everyone waits for dessert. Serving each item the moment it's ready means plates landing randomly. Serving by course is the sweet spot.</p>
 <h2 id="how-it-works">How it works</h2>
-<pre class="hl-code"><code class="language-jsx">&lt;Layout&gt;
-  &lt;ProductHeader /&gt;                                  {/* critical, fast */}
-  &lt;ErrorBoundary fallback={&lt;ReviewsError /&gt;}&gt;
-    &lt;Suspense fallback={&lt;ReviewsSkeleton /&gt;}&gt;
-      &lt;Reviews /&gt;                                    {/* slow, own boundary */}
-    &lt;/Suspense&gt;
-  &lt;/ErrorBoundary&gt;
-  &lt;Suspense fallback={&lt;BelowFoldSkeleton /&gt;}&gt;
-    &lt;SimilarProducts /&gt;&lt;RecentlyViewed /&gt;            {/* below the fold, grouped */}
-  &lt;/Suspense&gt;
-&lt;/Layout&gt;
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="p">&lt;</span><span class="nt">Layout</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">ProductHeader</span><span class="w"> </span><span class="p">/&gt;</span><span class="w">                                  </span><span class="p">{</span><span class="cm">/* critical, fast */</span><span class="p">}</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">ErrorBoundary</span><span class="w"> </span><span class="na">fallback</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">ReviewsError</span><span class="w"> </span><span class="p">/&gt;}&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Suspense</span><span class="w"> </span><span class="na">fallback</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">ReviewsSkeleton</span><span class="w"> </span><span class="p">/&gt;}&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Reviews</span><span class="w"> </span><span class="p">/&gt;</span><span class="w">                                    </span><span class="p">{</span><span class="cm">/* slow, own boundary */</span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">Suspense</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">ErrorBoundary</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Suspense</span><span class="w"> </span><span class="na">fallback</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">BelowFoldSkeleton</span><span class="w"> </span><span class="p">/&gt;}&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">SimilarProducts</span><span class="w"> </span><span class="p">/&gt;&lt;</span><span class="nt">RecentlyViewed</span><span class="w"> </span><span class="p">/&gt;</span><span class="w">            </span><span class="p">{</span><span class="cm">/* below the fold, grouped */</span><span class="p">}</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">Suspense</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Layout</span><span class="p">&gt;</span>
+</code></pre></div>
 
 <figure class="dg"><div class="dg-compare"><div class="dg-col bad"><div class="dg-h">Boundary layout</div><div class="dg-c">One for the whole page</div><div class="dg-c">One per component</div><div class="dg-c">Grouped by section</div></div><div class="dg-col good"><div class="dg-h">Effect</div><div class="dg-c">Waits for the slowest request</div><div class="dg-c">Popcorn loading, layout jumps</div><div class="dg-c">Fast critical content, calm loading</div></div></div></figure>
 
@@ -66,7 +67,7 @@
 <div class="nav"><a href="../s5e18/"><small>← PREVIOUS</small>Partial failure</a>
 <a class="r" href="../s5e20/"><small>NEXT →</small>IQ: async edge cases</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

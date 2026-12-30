@@ -3,9 +3,10 @@
 <meta property="og:title" content="Reflow vs repaint · S1 E10 · Tech, Explained cheat sheet"><meta property="og:description" content="Geometry (width/height/top) → layout + paint + composite. Color → paint + composite. transform/opacity → composite only. Reflow spreads to siblings/pa"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 1 · Episode 10 · How the browser really works</span>
 <h1><span class="hl">Reflow vs repaint</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df4EFk7jdKV/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,12 +24,12 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><div class="dg-compare"><div class="dg-col bad"><div class="dg-h">Triggers layout</div><div class="dg-c">width, height, padding, margin</div><div class="dg-c">top, left, font-size</div><div class="dg-c">adding/removing elements, changing text</div><div class="dg-c">reading offsetHeight right after a write</div></div><div class="dg-col good"><div class="dg-h">Skips layout</div><div class="dg-c">color, background (paint only)</div><div class="dg-c">box-shadow, border-color (paint only)</div><div class="dg-c">transform (composite only)</div><div class="dg-c">opacity (composite only)</div></div></div></figure>
 
-<pre class="hl-code"><code class="language-js">// Expensive: layout every frame
-box.style.left = x + 'px';
+<div class="hl-code"><pre><span></span><code><span class="c1">// Expensive: layout every frame</span>
+<span class="nx">box</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">'px'</span><span class="p">;</span>
 
-// Cheap: composite only
-box.style.transform = `translateX(${x}px)`;
-</code></pre>
+<span class="c1">// Cheap: composite only</span>
+<span class="nx">box</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">transform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`translateX(</span><span class="si">${</span><span class="nx">x</span><span class="si">}</span><span class="sb">px)`</span><span class="p">;</span>
+</code></pre></div>
 
 <ul>
 <li>One reflow can spread: changing a child's height can resize its parent and push its siblings.</li>
@@ -64,7 +65,7 @@ box.style.transform = `translateX(${x}px)`;
 <div class="nav"><a href="../s1e09/"><small>← PREVIOUS</small>Layout → Paint → Composite</a>
 <a class="r" href="../s1e11/"><small>NEXT →</small>Layout thrashing</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

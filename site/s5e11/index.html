@@ -3,9 +3,10 @@
 <meta property="og:title" content="Parallel requests · S5 E11 · Tech, Explained cheat sheet"><meta property="og:description" content="Independent requests: start all, then await Promise.all([...]) → total ≈ slowest, not the sum. HTTP/2 multiplexes; HTTP/1.1 ≈ 6 connections per host. "><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 5 · Episode 11 · Data fetching &amp; APIs</span>
 <h1><span class="hl">Parallel requests</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/DhVSk8SygrD/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -21,16 +22,16 @@
 <h2 id="the-analogy">The analogy</h2>
 <p>Ordering at a food court. You don't wait for your dosa before ordering juice: you order both at different counters, and you're done when the slower one is ready.</p>
 <h2 id="how-it-works">How it works</h2>
-<pre class="hl-code"><code class="language-js">// Sequential: ~ 300 + 400 + 200 = 900 ms
-const user = await getUser(); const orders = await getOrders(); const offers = await getOffers();
+<div class="hl-code"><pre><span></span><code><span class="c1">// Sequential: ~ 300 + 400 + 200 = 900 ms</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getUser</span><span class="p">();</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getOrders</span><span class="p">();</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">offers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getOffers</span><span class="p">();</span>
 
-// Parallel: ~ 400 ms (the slowest)
-const [user2, orders2, offers2] = await Promise.all([getUser(), getOrders(), getOffers()]);
+<span class="c1">// Parallel: ~ 400 ms (the slowest)</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user2</span><span class="p">,</span><span class="w"> </span><span class="nx">orders2</span><span class="p">,</span><span class="w"> </span><span class="nx">offers2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span><span class="nx">getUser</span><span class="p">(),</span><span class="w"> </span><span class="nx">getOrders</span><span class="p">(),</span><span class="w"> </span><span class="nx">getOffers</span><span class="p">()]);</span>
 
-// Partial results: one failure doesn't lose the others
-const results = await Promise.allSettled([getUser(), getOrders(), getOffers()]);
-results.forEach(r =&gt; r.status === 'fulfilled' ? show(r.value) : showError(r.reason));
-</code></pre>
+<span class="c1">// Partial results: one failure doesn't lose the others</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">allSettled</span><span class="p">([</span><span class="nx">getUser</span><span class="p">(),</span><span class="w"> </span><span class="nx">getOrders</span><span class="p">(),</span><span class="w"> </span><span class="nx">getOffers</span><span class="p">()]);</span>
+<span class="nx">results</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'fulfilled'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">show</span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">value</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">showError</span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">reason</span><span class="p">));</span>
+</code></pre></div>
 
 <figure class="dg"><div class="dg-compare"><div class="dg-col bad"><div class="dg-h">Promise.all</div><div class="dg-c">Rejects on the first failure</div><div class="dg-c">Use when every result is required</div><div class="dg-c">Good: checkout needs cart + address + price</div></div><div class="dg-col good"><div class="dg-h">Promise.allSettled</div><div class="dg-c">Never rejects</div><div class="dg-c">Use when partial results are useful</div><div class="dg-c">Good: dashboard widgets</div></div></div></figure>
 
@@ -64,7 +65,7 @@ results.forEach(r =&gt; r.status === 'fulfilled' ? show(r.value) : showError(r.r
 <div class="nav"><a href="../s5e10/"><small>← PREVIOUS</small>Waterfalls</a>
 <a class="r" href="../s5e12/"><small>NEXT →</small>Race conditions</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

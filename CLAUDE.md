@@ -20,6 +20,9 @@ Read `STATE.md` first (where we are), then `BIBLE.md` (rules), then only the reg
    then `python3 -m publish.release SN` and commit `videos/ covers/ publish/queue.json CHEATSHEETS.md cheatsheets/ site/` (+ the notes).
    The daily GitHub Action posts the next unposted reel at 19:00 IST; "Comment NOTES" DMs link to CHEATSHEETS.md.
 
+8. Interview-question reels (IQnn): write `cheatsheets/IQnn.md` (`# Title · Interview question nn` + bullets, `Trap:` / `Tip:` lines get highlighted) before queueing.
+   Its page `/iqNN/` appears on the notes site automatically when the reel is posted (the daily workflow runs `publish.build_site`).
+
 Word timings come from the script + silence detection (`engine/align.py`), no transcription call needed.
 `vo/`, `out/`, `tmp/` are git-ignored.
 

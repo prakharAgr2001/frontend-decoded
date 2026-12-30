@@ -3,9 +3,10 @@
 <meta property="og:title" content="Server-Sent Events · S6 E4 · Tech, Explained cheat sheet"><meta property="og:description" content="One HTTP response that never ends: Content-Type: text/event-stream . Format: id: , event: , data: lines, blank line ends an event. new EventSource(&#x27;/s"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 6 · Episode 4 · Real-time</span>
 <h1><span class="hl">Server-Sent Events</span></h1>
+
 <div class="meta"><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -21,25 +22,25 @@
 <h2 id="the-analogy">The analogy</h2>
 <p>A radio station. You tune in once and keep listening; the station broadcasts whenever there's news. If you lose signal, your radio retunes automatically. But you can't talk back through the radio.</p>
 <h2 id="how-it-works">How it works</h2>
-<pre class="hl-code"><code class="language-http">HTTP/1.1 200 OK
-Content-Type: text/event-stream
+<div class="hl-code"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">text/event-stream</span>
 
 id: 41
 event: score
-data: {&quot;match&quot;:&quot;IND-AUS&quot;,&quot;runs&quot;:187}
+data: {"match":"IND-AUS","runs":187}
 
 id: 42
 event: score
-data: {&quot;match&quot;:&quot;IND-AUS&quot;,&quot;runs&quot;:191}
-</code></pre>
+data: {"match":"IND-AUS","runs":191}
+</code></pre></div>
 
-<pre class="hl-code"><code class="language-js">const source = new EventSource('/api/live-score');
-source.addEventListener('score', e =&gt; updateScore(JSON.parse(e.data)));
-source.onerror = () =&gt; showReconnecting();          // EventSource retries by itself
+<div class="hl-code"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">EventSource</span><span class="p">(</span><span class="s1">'/api/live-score'</span><span class="p">);</span>
+<span class="nx">source</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'score'</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">updateScore</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">)));</span>
+<span class="nx">source</span><span class="p">.</span><span class="nx">onerror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">showReconnecting</span><span class="p">();</span><span class="w">          </span><span class="c1">// EventSource retries by itself</span>
 
-// Sending goes over normal HTTP
-fetch('/api/predictions', { method: 'POST', body: JSON.stringify({ pick: 'IND' }) });
-</code></pre>
+<span class="c1">// Sending goes over normal HTTP</span>
+<span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/predictions'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s1">'POST'</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">pick</span><span class="o">:</span><span class="w"> </span><span class="s1">'IND'</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -72,7 +73,7 @@ fetch('/api/predictions', { method: 'POST', body: JSON.stringify({ pick: 'IND' }
 <div class="nav"><a href="../s6e03/"><small>← PREVIOUS</small>Long polling</a>
 <a class="r" href="../s6e05/"><small>NEXT →</small>WebSockets</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

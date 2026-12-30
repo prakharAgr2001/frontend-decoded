@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acks & dedup · S6 E12 · Tech, Explained cheat sheet</title><meta name="description" content="WhatsApp ticks: 1 grey = server got it, 2 grey = delivered to the device, 2 blue = read. Clock = pending (optimistic UI, S4E15). Lost ack → retry → du"><meta name="theme-color" content="#F5F2EA">
-<meta property="og:title" content="Acks & dedup · S6 E12 · Tech, Explained cheat sheet"><meta property="og:description" content="WhatsApp ticks: 1 grey = server got it, 2 grey = delivered to the device, 2 blue = read. Clock = pending (optimistic UI, S4E15). Lost ack → retry → du"><meta property="og:image" content="../fox.png">
+<title>Acks &amp; dedup · S6 E12 · Tech, Explained cheat sheet</title><meta name="description" content="WhatsApp ticks: 1 grey = server got it, 2 grey = delivered to the device, 2 blue = read. Clock = pending (optimistic UI, S4E15). Lost ack → retry → du"><meta name="theme-color" content="#F5F2EA">
+<meta property="og:title" content="Acks &amp; dedup · S6 E12 · Tech, Explained cheat sheet"><meta property="og:description" content="WhatsApp ticks: 1 grey = server got it, 2 grey = delivered to the device, 2 blue = read. Clock = pending (optimistic UI, S4E15). Lost ack → retry → du"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 6 · Episode 12 · Real-time</span>
 <h1><span class="hl">Acks &amp; dedup</span></h1>
+
 <div class="meta"><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,17 +24,17 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><ol class="dg-steps"><li><b>User sends</b><span>id = crypto.randomUUID(), bubble shows a clock</span></li><li><b>Outbox</b><span>keep it until the server acks this id</span></li><li><b>Server stores it</b><span>ack → one grey tick (and assigns seq)</span></li><li><b>Ack lost?</b><span>client resends the same id → server sees the id, ignores the duplicate</span></li><li><b>Delivered / read</b><span>two grey / two blue ticks</span></li></ol></figure>
 
-<pre class="hl-code"><code class="language-js">function sendMessage(text) {
-  const msg = { id: crypto.randomUUID(), text, status: 'pending' };
-  addBubble(msg);                                   // optimistic UI
-  outbox.set(msg.id, msg);
-  trySend(msg);
-}
-function onAck({ id, seq }) {
-  outbox.delete(id);
-  updateBubble(id, { status: 'sent', seq });        // merge own echo by id, not by text
-}
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">sendMessage</span><span class="p">(</span><span class="nx">text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">(),</span><span class="w"> </span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s1">'pending'</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="nx">addBubble</span><span class="p">(</span><span class="nx">msg</span><span class="p">);</span><span class="w">                                   </span><span class="c1">// optimistic UI</span>
+<span class="w">  </span><span class="nx">outbox</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">msg</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">trySend</span><span class="p">(</span><span class="nx">msg</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">onAck</span><span class="p">({</span><span class="w"> </span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">seq</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">outbox</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">id</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">updateBubble</span><span class="p">(</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s1">'sent'</span><span class="p">,</span><span class="w"> </span><span class="nx">seq</span><span class="w"> </span><span class="p">});</span><span class="w">        </span><span class="c1">// merge own echo by id, not by text</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -66,7 +67,7 @@ function onAck({ id, seq }) {
 <div class="nav"><a href="../s6e11/"><small>← PREVIOUS</small>Ordering</a>
 <a class="r" href="../s6e13/"><small>NEXT →</small>Scaling WebSockets</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

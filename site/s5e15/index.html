@@ -3,9 +3,10 @@
 <meta property="og:title" content="Deduplication · S5 E15 · Tech, Explained cheat sheet"><meta property="og:description" content="Several components ask for the same thing → share the in-flight promise (Map of key → promise, delete on settle). React Query dedups by query key. Ded"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 5 · Episode 15 · Data fetching &amp; APIs</span>
 <h1><span class="hl">Deduplication</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Dhf17sentqw/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -21,18 +22,18 @@
 <h2 id="the-analogy">The analogy</h2>
 <p>Five people in a WhatsApp group asking "what time is the movie?" One person checks and replies to all, instead of five people calling the cinema.</p>
 <h2 id="how-it-works">How it works</h2>
-<pre class="hl-code"><code class="language-js">const inFlight = new Map();
+<div class="hl-code"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">inFlight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="p">();</span>
 
-function dedupedFetch(url) {
-  if (inFlight.has(url)) return inFlight.get(url);           // reuse the pending request
-  const p = fetch(url).then(r =&gt; r.json()).finally(() =&gt; inFlight.delete(url));
-  inFlight.set(url, p);
-  return p;
-}
+<span class="kd">function</span><span class="w"> </span><span class="nx">dedupedFetch</span><span class="p">(</span><span class="nx">url</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">inFlight</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">url</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">inFlight</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">url</span><span class="p">);</span><span class="w">           </span><span class="c1">// reuse the pending request</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">url</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">()).</span><span class="k">finally</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">inFlight</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">url</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">inFlight</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">p</span><span class="p">;</span>
+<span class="p">}</span>
 
-// Header, sidebar and page all ask at once → one network request
-dedupedFetch('/api/me'); dedupedFetch('/api/me'); dedupedFetch('/api/me');
-</code></pre>
+<span class="c1">// Header, sidebar and page all ask at once → one network request</span>
+<span class="nx">dedupedFetch</span><span class="p">(</span><span class="s1">'/api/me'</span><span class="p">);</span><span class="w"> </span><span class="nx">dedupedFetch</span><span class="p">(</span><span class="s1">'/api/me'</span><span class="p">);</span><span class="w"> </span><span class="nx">dedupedFetch</span><span class="p">(</span><span class="s1">'/api/me'</span><span class="p">);</span>
+</code></pre></div>
 
 <figure class="dg"><div class="dg-compare"><div class="dg-col bad"><div class="dg-h">Deduplication</div><div class="dg-c">Shares a request that&#x27;s still in flight</div><div class="dg-c">Gone as soon as the request settles</div><div class="dg-c">Prevents duplicate concurrent calls</div></div><div class="dg-col good"><div class="dg-h">Caching</div><div class="dg-c">Stores the result after it arrives</div><div class="dg-c">Lives until it expires or is evicted</div><div class="dg-c">Prevents repeat calls later</div></div></div></figure>
 
@@ -66,7 +67,7 @@ dedupedFetch('/api/me'); dedupedFetch('/api/me'); dedupedFetch('/api/me');
 <div class="nav"><a href="../s5e14/"><small>← PREVIOUS</small>Retries + backoff</a>
 <a class="r" href="../s5e16/"><small>NEXT →</small>429 Too Many Requests</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

@@ -3,9 +3,10 @@
 <meta property="og:title" content="Event delegation · S1 E21 · Tech, Explained cheat sheet"><meta property="og:description" content="One listener on the parent + e.target.closest(&#x27;.row&#x27;) . Fewer listeners, works for rows added later, no listener leaks. DevTools → Event Listeners → A"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 1 · Episode 21 · How the browser really works</span>
 <h1><span class="hl">Event delegation</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df4Flf6ETB2/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,19 +24,19 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><div class="dg-compare"><div class="dg-col bad"><div class="dg-h">One listener per row</div><div class="dg-c">1,000 rows = 1,000 listeners</div><div class="dg-c">New rows need new listeners</div><div class="dg-c">Removed rows must be cleaned up</div></div><div class="dg-col good"><div class="dg-h">One listener on the list</div><div class="dg-c">1,000 rows = 1 listener</div><div class="dg-c">New rows just work</div><div class="dg-c">Nothing to clean up</div></div></div></figure>
 
-<pre class="hl-code"><code class="language-js">const list = document.querySelector('#todo-list');
+<div class="hl-code"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#todo-list'</span><span class="p">);</span>
 
-list.addEventListener('click', e =&gt; {
-  const row = e.target.closest('.todo');      // walk up from what was clicked
-  if (!row || !list.contains(row)) return;    // clicked empty space or outside
+<span class="nx">list</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s1">'.todo'</span><span class="p">);</span><span class="w">      </span><span class="c1">// walk up from what was clicked</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">row</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">list</span><span class="p">.</span><span class="nx">contains</span><span class="p">(</span><span class="nx">row</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">    </span><span class="c1">// clicked empty space or outside</span>
 
-  if (e.target.closest('.delete')) row.remove();
-  else row.classList.toggle('done');
-});
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s1">'.delete'</span><span class="p">))</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">remove</span><span class="p">();</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="s1">'done'</span><span class="p">);</span>
+<span class="p">});</span>
 
-// Rows added later work automatically
-list.insertAdjacentHTML('beforeend', '&lt;li class=&quot;todo&quot;&gt;New task &lt;button class=&quot;delete&quot;&gt;✕&lt;/button&gt;&lt;/li&gt;');
-</code></pre>
+<span class="c1">// Rows added later work automatically</span>
+<span class="nx">list</span><span class="p">.</span><span class="nx">insertAdjacentHTML</span><span class="p">(</span><span class="s1">'beforeend'</span><span class="p">,</span><span class="w"> </span><span class="s1">'&lt;li class="todo"&gt;New task &lt;button class="delete"&gt;✕&lt;/button&gt;&lt;/li&gt;'</span><span class="p">);</span>
+</code></pre></div>
 
 <ul>
 <li>React already does this for you: it attaches one listener per event type at the root and dispatches to your components.</li>
@@ -70,7 +71,7 @@ list.insertAdjacentHTML('beforeend', '&lt;li class=&quot;todo&quot;&gt;New task 
 <div class="nav"><a href="../s1e20/"><small>← PREVIOUS</small>Bubbling &amp; capturing</a>
 <a class="r" href="../s1e22/"><small>NEXT →</small>Memory leaks</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

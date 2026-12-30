@@ -3,9 +3,10 @@
 <meta property="og:title" content="Backend for Frontend (BFF) · S5 E4 · Tech, Explained cheat sheet"><meta property="og:description" content="A small server owned by the frontend team: app makes one call ; BFF fans out to services (in parallel, close to them), trims fields, returns screen-sh"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 5 · Episode 4 · Data fetching &amp; APIs</span>
 <h1><span class="hl">Backend for Frontend (BFF)</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/DhDLCNRqmba/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,16 +24,16 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><div class="dg-chat"><div class="dg-msg"><div class="who">App <i>→</i> BFF</div><div class="say">GET /screens/home</div></div><div class="dg-msg"><div class="who">BFF <i>→</i> User service</div><div class="say">who is this?</div></div><div class="dg-msg"><div class="who">BFF <i>→</i> Orders service</div><div class="say">last 3 orders</div></div><div class="dg-msg"><div class="who">BFF <i>→</i> Offers service</div><div class="say">offers for this user</div></div><div class="dg-msg reply"><div class="who">BFF <i>←</i> Services</div><div class="say">three responses (in parallel, inside the data center)</div></div><div class="dg-msg reply"><div class="who">App <i>←</i> BFF</div><div class="say">one small JSON shaped exactly like the home screen</div></div></div></figure>
 
-<pre class="hl-code"><code class="language-js">// BFF route (Node/Express)
-app.get('/screens/home', async (req, res) =&gt; {
-  const [user, orders, offers] = await Promise.all([
-    users.get(req.session.userId),
-    ordersApi.recent(req.session.userId, 3),
-    offersApi.forUser(req.session.userId),
-  ]);
-  res.json({ name: user.firstName, orders: orders.map(o =&gt; ({ id: o.id, status: o.status })), offers });
-});
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="c1">// BFF route (Node/Express)</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'/screens/home'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">orders</span><span class="p">,</span><span class="w"> </span><span class="nx">offers</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span>
+<span class="w">    </span><span class="nx">users</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">session</span><span class="p">.</span><span class="nx">userId</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">ordersApi</span><span class="p">.</span><span class="nx">recent</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">session</span><span class="p">.</span><span class="nx">userId</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">offersApi</span><span class="p">.</span><span class="nx">forUser</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">session</span><span class="p">.</span><span class="nx">userId</span><span class="p">),</span>
+<span class="w">  </span><span class="p">]);</span>
+<span class="w">  </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">({</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">firstName</span><span class="p">,</span><span class="w"> </span><span class="nx">orders</span><span class="o">:</span><span class="w"> </span><span class="nx">orders</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">o</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="p">})),</span><span class="w"> </span><span class="nx">offers</span><span class="w"> </span><span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -64,7 +65,7 @@ app.get('/screens/home', async (req, res) =&gt; {
 <div class="nav"><a href="../s5e03/"><small>← PREVIOUS</small>REST vs GraphQL vs tRPC</a>
 <a class="r" href="../s5e05/"><small>NEXT →</small>IQ: API design</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

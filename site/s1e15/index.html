@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Call stack & task queue · S1 E15 · Tech, Explained cheat sheet</title><meta name="description" content="log A; setTimeout(log B, 0); log C → A, C, B. Stack runs sync code; Web APIs hold timers; callbacks wait in the task queue; event loop moves a task wh"><meta name="theme-color" content="#F5F2EA">
-<meta property="og:title" content="Call stack & task queue · S1 E15 · Tech, Explained cheat sheet"><meta property="og:description" content="log A; setTimeout(log B, 0); log C → A, C, B. Stack runs sync code; Web APIs hold timers; callbacks wait in the task queue; event loop moves a task wh"><meta property="og:image" content="../fox.png">
+<title>Call stack &amp; task queue · S1 E15 · Tech, Explained cheat sheet</title><meta name="description" content="log A; setTimeout(log B, 0); log C → A, C, B. Stack runs sync code; Web APIs hold timers; callbacks wait in the task queue; event loop moves a task wh"><meta name="theme-color" content="#F5F2EA">
+<meta property="og:title" content="Call stack &amp; task queue · S1 E15 · Tech, Explained cheat sheet"><meta property="og:description" content="log A; setTimeout(log B, 0); log C → A, C, B. Stack runs sync code; Web APIs hold timers; callbacks wait in the task queue; event loop moves a task wh"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 1 · Episode 15 · How the browser really works</span>
 <h1><span class="hl">Call stack &amp; task queue</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df4E0eqCJHn/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,11 +24,11 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><ol class="dg-steps"><li><b>Run sync code</b><span>each function call is pushed onto the stack and popped when it returns</span></li><li><b>Hand off async work</b><span>setTimeout, fetch, click listeners → browser Web APIs, off the stack</span></li><li><b>Queue the callback</b><span>when the timer fires or the response arrives, the callback joins the task queue</span></li><li><b>Stack empty? Take the next task</b><span>the event loop moves one task onto the stack, and repeats</span></li></ol></figure>
 
-<pre class="hl-code"><code class="language-js">console.log('A');
-setTimeout(() =&gt; console.log('B'), 0);
-console.log('C');
-// Output: A, C, B
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'A'</span><span class="p">);</span>
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'B'</span><span class="p">),</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'C'</span><span class="p">);</span>
+<span class="c1">// Output: A, C, B</span>
+</code></pre></div>
 
 <p>A runs, the timer is handed to the browser, C runs. The stack is now empty, so the loop picks up the timer's callback: B.</p>
 <h2 id="common-traps">Common traps</h2>
@@ -41,10 +42,10 @@ console.log('C');
 <h2 id="quick-quiz">Quick quiz</h2>
 <details>
 <summary>What's the output?</summary>
-<pre class="hl-code"><code class="language-js">setTimeout(() =&gt; console.log(1), 0);
-for (let i = 0; i &lt; 1e9; i++) {}
-console.log(2);
-</code></pre>
+<div class="hl-code"><pre><span></span><code><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">1</span><span class="p">),</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e9</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">2</span><span class="p">);</span>
+</code></pre></div>
 
 <p><code>2</code>, then <code>1</code>. The loop blocks the stack, so the timer's callback waits in the queue until the loop and <code>console.log(2)</code> are done.</p>
 </details>
@@ -65,7 +66,7 @@ console.log(2);
 <div class="nav"><a href="../s1e14/"><small>← PREVIOUS</small>One-chef kitchen</a>
 <a class="r" href="../s1e16/"><small>NEXT →</small>Microtasks vs tasks</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();

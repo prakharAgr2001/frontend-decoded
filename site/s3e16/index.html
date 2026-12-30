@@ -3,9 +3,10 @@
 <meta property="og:title" content="Minify + Brotli · S3 E16 · Tech, Explained cheat sheet"><meta property="og:description" content="Minify: strip whitespace/comments, rename locals. Compress: gzip, Brotli (≈ 15–20% smaller than gzip on text). accept-encoding: gzip, deflate, br, zst"><meta property="og:image" content="../fox.png">
 <link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Season 3 · Episode 16 · Web performance</span>
 <h1><span class="hl">Minify + Brotli</span></h1>
+
 <div class="meta"><a class="reel" href="https://www.instagram.com/reel/Df60Uw1H5D3/" target="_blank" rel="noopener">Watch the reel</a><span>2 min read</span></div>
 <div class="tabs"><button class="on" data-p="deep">Notes</button><button data-p="sheet">Cheat sheet</button></div>
 <div class="pane on" id="deep"><details class="toc"><summary>On this page</summary><ul><li><a href="#key-points">Key points</a></li><li><a href="#interview-answer">Interview answer</a></li><li><a href="#the-analogy">The analogy</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#see-it-yourself">See it yourself</a></li><li><a href="#quick-quiz">Quick quiz</a></li></ul></details><div class="deep"><h2 id="key-points">Key points</h2>
@@ -23,13 +24,13 @@
 <h2 id="how-it-works">How it works</h2>
 <figure class="dg"><ol class="dg-steps"><li><b>Build</b><span>minifier (Terser, esbuild) shrinks the JS</span></li><li><b>Request</b><span>browser sends accept-encoding: br, gzip</span></li><li><b>Response</b><span>server/CDN sends content-encoding: br</span></li><li><b>Browser</b><span>decompresses, then parses the full code</span></li></ol></figure>
 
-<pre class="hl-code"><code class="language-http">GET /assets/app.js
-accept-encoding: gzip, deflate, br, zstd
+<div class="hl-code"><pre><span></span><code><span class="err">GET /assets/app.js</span>
+<span class="err">accept-encoding: gzip, deflate, br, zstd</span>
 
-200 OK
-content-encoding: br
-content-type: text/javascript
-</code></pre>
+<span class="err">200 OK</span>
+<span class="err">content-encoding: br</span>
+<span class="err">content-type: text/javascript</span>
+</code></pre></div>
 
 <h2 id="common-traps">Common traps</h2>
 <ul>
@@ -61,7 +62,7 @@ content-type: text/javascript
 <div class="nav"><a href="../s3e15/"><small>← PREVIOUS</small>Bundle diet</a>
 <a class="r" href="../s3e17/"><small>NEXT →</small>IQ: loading + bundles</a></div>
 
-<div class="cta">These notes go with a 60-second reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));history.replaceState(null,'',b.dataset.p==='sheet'?'#cheatsheet':location.pathname)});
 if(location.hash==='#cheatsheet')document.querySelector('[data-p=sheet]').click();
