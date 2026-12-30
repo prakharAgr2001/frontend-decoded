@@ -1,7 +1,7 @@
 name: Post reel to Instagram
 
 # Goes live at 12:00 IST. GitHub starts scheduled jobs 5-10 h late on this repo, so several early starts are
-# booked: the first one that lands between 06:25 and 11:55 IST waits here and publishes at 12:00.
+# booked: the first one that lands between 06:25 and 11:48 IST waits here and publishes at 12:00.
 # Later ones skip (already posted). If every early start is missed, the next late one posts straight away.
 on:
   schedule:
@@ -40,13 +40,13 @@ jobs:
   post:
     runs-on: ubuntu-latest
     steps:
-      - name: Wait for 11:55 IST
+      - name: Wait for 11:48 IST
         id: gate
         if: github.event_name == 'schedule' || inputs.wait_until_noon
         run: |
           now=$(( 10#$(TZ=Asia/Kolkata date +%H) * 60 + 10#$(TZ=Asia/Kolkata date +%M) ))
           if [ $now -lt 385 ]; then echo "Before 06:25 IST: too early to wait, a later run handles today"; echo "skip=1" >> $GITHUB_OUTPUT
-          elif [ $now -lt 715 ]; then echo "Waiting $((715 - now)) min"; sleep $(( (715 - now) * 60 )); fi
+          elif [ $now -lt 708 ]; then echo "Waiting $((708 - now)) min"; sleep $(( (708 - now) * 60 )); fi
       - uses: actions/checkout@v4          # after the wait, so holds and new reels pushed meanwhile count
         if: steps.gate.outputs.skip != '1'
         with:
