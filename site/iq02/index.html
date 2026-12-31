@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Database Indexing · Interview question 2 · Tech, Explained cheat sheet</title><meta name="description" content="Index = sorted list (value → row ka address). Bina index: full table scan. Binary search se 100 crore ≈ 30 step. B-tree mein har node ke sainkdon raas"><meta name="theme-color" content="#F5F2EA">
+<meta property="og:title" content="Database Indexing · Interview question 2 · Tech, Explained cheat sheet"><meta property="og:description" content="Index = sorted list (value → row ka address). Bina index: full table scan. Binary search se 100 crore ≈ 30 step. B-tree mein har node ke sainkdon raas"><meta property="og:image" content="../fox.png">
+<link rel="icon" href="../fox.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=671265ce"></head><body><div class="wrap">
+<div class="top"><a class="logo" href="../"><img src="../fox.png" alt="">TECH, <b>EXPLAINED</b></a><a class="follow" href="https://instagram.com/tech.explained.dev">Follow on Instagram</a></div><span class="pill">Interview question 2</span>
+<h1><span class="hl">Database Indexing</span></h1>
+<p class="hook">100 crore users mein se 1 profile turant kaise mil jaati hai?</p>
+<div class="meta"><a class="reel" href="https://www.instagram.com/reel/DhmkV7Biifd/" target="_blank" rel="noopener">Watch the reel</a></div><div class="sheet"><ul>
+<li>Index = sorted list (value → row ka address). Bina index: full table scan.</li>
+<li>Binary search se 100 crore ≈ 30 step. B-tree mein har node ke sainkdon raaste, isliye aam taur pe 4-5 step.</li>
+<li>Index reads tez karta hai, par har insert/update slow aur extra storage.</li>
+<li>Composite index (sheher, khana): sheher ✅, sheher + khana ✅, sirf khana ❌ (leftmost prefix rule).</li>
+<li class="trap"><strong>Trap:</strong> <code>LIKE '%rahul%'</code> normal B-tree index use nahi kar pata. <code>EXPLAIN</code> se check karo.</li>
+</ul></div>
+<div class="bar"><a class="btn" href="../">Search all notes</a><button class="btn" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>this.textContent='Link copied')">Share</button></div>
+<div class="nav"><a href="../iq01/"><small>← PREVIOUS</small>Rate Limiting</a>
+</div>
+
+<div class="cta">These notes go with a short reel. New reel every day: <a href="https://instagram.com/tech.explained.dev">follow @tech.explained.dev</a></div><footer>Short, visual explainers on how the web really works · <a href="https://instagram.com/tech.explained.dev">@tech.explained.dev</a></footer></div></body></html>
