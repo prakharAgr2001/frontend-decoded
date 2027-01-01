@@ -21,10 +21,13 @@
  },
  {
   "id": "IQ03",
-  "posted": false,
+  "posted": true,
   "video": "videos/IQ03.mp4",
   "cover": "covers/IQ03.jpg",
-  "caption": "Netflix ki film America se nahi aati. Toh kahan se aati hai? 🎬\nCDN: origin vs edge, cache hit vs miss, TTL, purge, aur kya cheez CDN pe kabhi nahi rakhni.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained"
+  "caption": "Netflix ki film America se nahi aati. Toh kahan se aati hai? 🎬\nCDN: origin vs edge, cache hit vs miss, TTL, purge, aur kya cheez CDN pe kabhi nahi rakhni.\n\n📌 Save kar lo, interview se pehle kaam aayega.\n💬 Comment NOTES for the cheat sheet.\n\nFollow @tech.explained.dev for more interview concepts.\n\n#systemdesign #codinginterview #softwareengineer #backend #webdevelopment #techreels #hindi #interviewprep #programming #techexplained",
+  "media_id": "18102769325559838",
+  "permalink": "https://www.instagram.com/reel/DhpJLccBIAh/",
+  "posted_at": "2027-01-01 06:30 UTC"
  },
  {
   "id": "IQ04",
